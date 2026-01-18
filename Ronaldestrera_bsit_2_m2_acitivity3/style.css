@@ -1,0 +1,511 @@
+/* ==========================================================================
+   RESET & BASE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #020b1a;
+    color: #e0f7ff;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.55;
+}
+
+body.dashboard {
+    min-height: 100vh;
+    padding: 20px 16px;
+}
+
+/* ==========================================================================
+   MAIN CONTAINER
+   ========================================================================== */
+.dashboard-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    background: #04132d;
+    border-radius: 12px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 36px rgba(125, 249, 255, 0.11);
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #7df9ff1f;
+}
+
+.header h1 {
+    color: #7df9ff;
+    font-size: 2.1rem;
+    letter-spacing: -0.4px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btn.primary {
+    background: #7df9ff;
+    color: #020b1a;
+}
+
+.btn.primary:hover {
+    background: #020b1a;
+    color: #7df9ff;
+    border: 1px solid #7df9ff;
+}
+
+.btn.logout {
+    background: #ff4d4d;
+    color: white;
+}
+
+.btn.logout:hover {
+    background: #cc0000;
+}
+
+.btn.secondary {
+    background: transparent;
+    border: 1px solid #7df9ff44;
+    color: #7df9ff;
+}
+
+.btn.secondary:hover {
+    background: #7df9ff0d;
+}
+
+.btn.small {
+    padding: 7px 14px;
+    font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   INPUTS & FORMS
+   ========================================================================== */
+input {
+    width: 100%;
+    padding: 11px 14px;
+    background: #0a1f44;
+    border: 1px solid #7df9ff33;
+    color: #e0f7ff;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #7df9ff55;
+}
+
+input:focus {
+    border-color: #7df9ff;
+    box-shadow: 0 0 0 3px rgba(125, 249, 255, 0.14);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 14px;
+    align-items: center;
+}
+
+/* ==========================================================================
+   SECTIONS & HEADINGS
+   ========================================================================== */
+.section {
+    margin-bottom: 44px;
+}
+
+.section h2 {
+    color: #7df9ff;
+    font-size: 1.7rem;
+    margin-bottom: 18px;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-form input {
+    min-width: 240px;
+    flex: 1;
+}
+
+.no-data {
+    text-align: center;
+    padding: 60px 20px;
+    color: #7df9ff77;
+    font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   TABLE STYLES
+   ========================================================================== */
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #7df9ff1a;
+    border-radius: 8px;
+    background: #04132d;
+}
+
+table {
+    width: 100%;
+    min-width: 960px;
+    border-collapse: collapse;
+}
+
+thead th {
+    background: #020b1a;
+    color: #7df9ff;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.88rem;
+    letter-spacing: 0.5px;
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #7df9ff22;
+}
+
+tbody td {
+    padding: 14px 16px;
+    vertical-align: top;
+    border-bottom: 1px solid #7df9ff15;
+}
+
+tr:hover {
+    background: rgba(10, 31, 68, 0.38);
+}
+
+/* Column specific */
+.id-cell {
+    width: 70px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.grades-cell {
+    min-width: 320px;
+}
+
+.grade-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 6px 0;
+    padding: 4px 0;
+}
+
+.no-grades {
+    color: #7df9ff66;
+    font-style: italic;
+    padding: 6px 0;
+}
+
+.add-grade-form {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.subject-input {
+    flex: 2 1 140px;
+}
+
+.grade-input {
+    flex: 0 0 100px;
+}
+
+.add-btn {
+    padding: 8px 16px;
+    min-width: 64px;
+}
+
+.actions-cell {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.actions-cell a {
+    margin-right: 16px;
+    font-weight: 500;
+}
+
+.edit-link   { color: #7df9ff; }
+.delete-link { color: #ff6666; }
+.delete-grade { color: #ff8888; font-weight: bold; text-decoration: none; }
+
+/* ==========================================================================
+   EDIT FORM
+   ========================================================================== */
+.edit-buttons {
+    display: flex;
+    gap: 14px;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 960px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .list-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-form input {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-container {
+        padding: 20px 16px;
+    }
+
+    .header h1 {
+        font-size: 1.75rem;
+    }
+
+    table {
+        min-width: 800px;
+    }
+}
+
+
+.grades-cell {
+    min-width: 300px;
+    vertical-align: top;
+}
+
+.grade-line {
+    margin: 6px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+}
+
+.no-grades {
+    color: #7df9ff77;
+    font-style: italic;
+    padding: 6px 0;
+}
+
+.add-grade-form {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.subject-input {
+    flex: 2;
+    min-width: 140px;
+}
+
+.grade-input {
+    width: 90px;
+}
+
+.add-btn {
+    padding: 8px 14px;
+    min-width: 60px;
+}
+
+.actions-cell {
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 14px !important;
+}
+
+.actions-cell a {
+    margin-right: 16px;
+    font-weight: 500;
+}
+
+.edit-link   { color: #7df9ff; }
+.delete-link { color: #ff6666; }
+.delete-grade { color: #ff8888; font-weight: bold; text-decoration: none; }
+
+tr:hover {
+    background: rgba(10, 31, 68, 0.35);
+}
+
+.grades-cell {
+    min-width: 340px;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+.grade-line {
+    margin: 8px 0;
+    padding: 4px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #7df9ff15;
+}
+
+.grade-line:last-child {
+    border-bottom: none;
+    margin-bottom: 16px;
+}
+
+.no-grades {
+    color: #7df9ff70;
+    font-style: italic;
+    margin: 8px 0 20px 0;
+    padding: 6px 0;
+}
+
+.add-grade-wrapper {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #7df9ff22;
+}
+
+.add-grade-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.add-grade-inputs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.subject-input {
+    flex: 3;
+    min-width: 160px;
+}
+
+.grade-input {
+    flex: 1;
+    max-width: 110px;
+}
+
+.add-btn {
+    align-self: flex-start;
+    padding: 9px 18px;
+    margin-top: 4px;
+}
+
+/* Grades column general */
+.grades-column {
+    min-width: 300px;
+    padding: 12px 16px !important;
+    vertical-align: top;
+}
+
+/* Existing grades */
+.grade-item {
+    margin: 6px 0 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed rgba(125, 249, 255, 0.12);
+}
+
+.grade-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.no-grades {
+    color: #7df9ff88;
+    font-style: italic;
+    margin: 8px 0 20px 0;
+}
+
+/* === Centered Add Grade Form === */
+.add-grade-centered {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;           /* Centers the form horizontally */
+}
+
+.add-grade-form {
+    width: 100%;
+    max-width: 420px;                  /* Limits how wide it can get */
+    display: flex;
+    flex-direction: column;
+    align-items: center;               /* Centers children inside form */
+    gap: 12px;
+}
+
+.add-grade-row {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;           /* Centers inputs when they wrap */
+}
+
+.add-grade-row input[type="text"] {
+    flex: 3;
+    min-width: 160px;
+}
+
+.add-grade-row input[type="number"] {
+    flex: 1;
+    max-width: 110px;
+}
+
+.add-grade-form .btn.small {
+    padding: 9px 28px;
+    min-width: 110px;
+}
